@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma & Co. | Artisan Coffee</title>
+    <style>
+        /* Base Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Hide default cursor */
+        }
+
+        :root {
+            --bg-color: #fcf9f5;
+            --text-color: #2c221e;
+            --accent-color: #b5835a;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Playfair Display', Georgia, serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Custom Cursor Elements */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent-color);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+        }
+
+        .custom-cursor-dot {
+            width: 4px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Hover Effect for Cursor */
+        .hovered {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(181, 131, 90, 0.2);
+            border-color: transparent;
+        }
+
+        /* Header / Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 80px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            text-decoration: none;
+            color: var(--text-color);
+            margin-left: 40px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 80px;
+            flex-grow: 1;
+        }
+
+        .hero-text {
+            max-width: 550px;
+        }
+
+        .hero-text h1 {
+            font-size: 64px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .hero-text p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #615551;
+            margin-bottom: 40px;
+        }
+
+        /* Interactive Button */
+        .btn {
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+            padding: 15px 35px;
+            background-color: var(--text-color);
+            color: var(--white);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* Hero Image Container */
+        .hero-image-container {
+            position: relative;
+            width: 450px;
+            height: 550px;
+            background: #e6dfd5;
+            border-radius: 200px 200px 0 0;
+            overflow: hidden;
+        }
+
+        /* Using a high-quality placeholder image */
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(20%) contrast(95%);
+        }
+
+        /* Footer Info */
+        footer {
+            padding: 30px 80px;
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            color: #8c827e;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            header, .hero, footer { padding: 20px 40px; }
+            .hero { flex-direction: column; text-align: center; justify-content: center; gap: 50px; }
+            .hero-image-container { width: 300px; height: 400px; }
+            .hero-text h1 { font-size: 40px; }
+        }
+    </style>
+    <!-- Google Fonts for Elegant Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Custom Cursor Customization -->
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-dot" id="cursor-dot"></div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="logo hover-target">Aroma & Co.</div>
+        <nav>
+            <a href="#" class="hover-target">Our Story</a>
+            <a href="#" class="hover-target">Menu</a>
+            <a href="#" class="hover-target">Locations</a>
+        </nav>
+    </header>
+
+    <!-- Main Hero Section -->
+    <main class="hero">
+        <div class="hero-text">
+            <h1>Roasted Daily, <br>Brewed For You.</h1>
+            <p>Step away from the noise. Discover an intentionally curated space where premium single-origin beans meet master craftsmanship.</p>
+            <a href="#" class="btn hover-target">Explore Menu</a>
+        </div>
+        <div class="hero-image-container hover-target">
+            <!-- Sleek minimalist coffee aesthetic image -->
+            <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&q=80&w=800" alt="Minimalist Coffee Cup" class="hero-image">
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div>MON - FRI: 7AM - 6PM // SAT - SUN: 8AM - 8PM</div>
+        <div>© 2026 AROMA & CO.</div>
+    </footer>
+
+    <!-- Cursor Follow Script -->
+    <script>
+        const cursor = document.getElementById('cursor');
+        const cursorDot = document.getElementById('cursor-dot');
+        const targets = document.querySelectorAll('.hover-target');
+
+        // Update cursor positions on mouse move
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            // Simple follow for the dot
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Large ring follows with a slight GSAP-like delay naturally handled by CSS positioning
+            cursor.style.left = `${posX}px`;
+            cursor.style.top = `${posY}px`;
+        });
+
+        // Add expanding hover effects to specific elements
+        targets.forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                cursor.classList.add('hovered');
+            });
+            target.addEventListener('mouseleave', () => {
+                cursor.classList.remove('hovered');
+            });
+        });
+    </script>
+</body>
+</html>
+
